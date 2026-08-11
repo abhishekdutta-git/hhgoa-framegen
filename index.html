@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HH Goa 2026 · Frame & ID Generator</title>
+<meta name="description" content="Turn your photo into an official Hacker House Goa 2026 PFP frame or Builder ID card in seconds. Download & share with #FrameInGoa.">
+<meta property="og:title" content="HH Goa 2026 Frame / ID Generator">
+<meta property="og:description" content="Upload a photo → get a branded HH Goa 2026 PFP frame or Builder ID card in seconds. Download & share with #FrameInGoa.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B6839">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400;10..100,600;10..100,700&family=Victor+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/2-47.svg" alt="" class="topbar-badge" aria-hidden="true">
+  <div class="topbar-text">
+    <h1>Frame<span class="accent">&middot;</span>Goa</h1>
+    <p class="topbar-sub">HH GOA 2026 &middot; FRAME / ID GENERATOR</p>
+  </div>
+  <a class="topbar-link" href="https://hhgoa.com" target="_blank" rel="noopener">hhgoa.com &nearr;</a>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h2 class="intro-title">Make it unmistakably <em>HH Goa</em>.</h2>
+    <p class="intro-sub">Drop a photo &mdash; jpg, png, even HEIC from iPhone &mdash; and get a branded PFP frame or Builder ID card in seconds. No login, no signup, no waiting.</p>
+  </section>
+
+  <section id="step-upload" class="card upload-card">
+    <label for="file" class="dropzone" id="dropzone">
+      <input type="file" id="file" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" hidden>
+      <div class="dropzone-inner">
+        <div class="sun-icon" aria-hidden="true"><span class="sun-core"></span></div>
+        <p class="drop-title">Tap to choose a photo</p>
+        <p class="drop-sub">JPG &middot; PNG &middot; HEIC &middot; any crop, any size</p>
+      </div>
+    </label>
+    <p id="upload-msg" class="upload-msg hidden">Couldn't read that photo.</p>
+    <button id="btn-sample" class="btn btn-ghost" type="button">or try a sample photo &rarr;</button>
+  </section>
+
+  <section id="step-edit" class="card editor hidden">
+    <div class="mode-switch" role="tablist" aria-label="Output format">
+      <button id="mode-frame" class="mode-btn active" type="button" role="tab">PFP Frame</button>
+      <button id="mode-card" class="mode-btn" type="button" role="tab">Builder ID</button>
+    </div>
+
+    <div class="editor-grid">
+      <div class="preview-wrap">
+        <canvas id="preview" width="0" height="0"></canvas>
+        <p class="preview-hint">Drag photo to reposition &middot; slider to zoom</p>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label class="field-label" for="zoom">Zoom <span id="zoom-val">1.0&times;</span></label>
+          <input type="range" id="zoom" min="1" max="2.5" step="0.01" value="1">
+        </div>
+
+        <div class="field" id="fields-card">
+          <label class="field-label" for="in-name">Name</label>
+          <input type="text" id="in-name" maxlength="28" placeholder="e.g. ARJUN DAS" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field-label" for="in-stack">Stack / role</label>
+          <input type="text" id="in-stack" maxlength="40" placeholder="e.g. full-stack dev, builder, designer">
+        </div>
+
+        <div class="class-chip" id="class-chip">
+          <span class="class-label">GENERATED CLASS</span>
+          <span class="class-name" id="class-name">&mdash;</span>
+        </div>
+
+        <div class="actions">
+          <button id="btn-download" class="btn btn-primary" type="button">Download PNG</button>
+          <button id="btn-share" class="btn btn-accent" type="button">Share to X &nearr;</button>
+        </div>
+        <p class="share-note" id="share-note"></p>
+      </div>
+    </div>
+
+    <button id="btn-reset" class="btn btn-ghost reset" type="button">&larr; Start over</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>HACKER HOUSE GOA &middot; GOA, INDIA &middot; 28&ndash;31 OCT 2026 &middot; THE ROAD TO 247</p>
+  <p class="foot-hash">#FrameInGoa</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
